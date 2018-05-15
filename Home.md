@@ -41,7 +41,7 @@ This plugin relies on a scheduled task to process events. You must have cron run
 
 If using Moodle 3.3 and higher you can trigger tasks manually, as an admin go to _Site administration > Server > 
 Scheduled tasks_ and you will see 2 tasks for the tool_trigger plugin.
-* \tool_trigger\task\cleanup - this is responsible for deleting information about processed events (configurable by the admin - set to 24 hours by default.)
-* \tool_trigger\task\process_workflows - this task is responsible for checking to see if any events are in the queue for processing.
+* \tool_trigger\task\cleanup - this is responsible for deleting information about processed events (configurable by the admin - set to 24 hours by default.) - by default this task is set to run daily.
+* \tool_trigger\task\process_workflows - this task is responsible for checking to see if any events are in the queue for processing. This is set to run every minute (as long as your overall cron process runs at least every minute)
  
 
