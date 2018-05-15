@@ -1,4 +1,4 @@
-This tool is designed to listen to Moodle events and then trigger an external action.
+This plugin allows site administrators to trigger external actions such as an http request or email when certain events happen in Moodle. Filters can be added to check if the event meets certain conditions and actions(email/http post) can include information contained within the Moodle event. Lookups can also be added to the workflow to allow information not contained within the Moodle event to be exposed to the external action.
 
 # Create a new listener
 ## Describe Listener and choose event to monitor.
