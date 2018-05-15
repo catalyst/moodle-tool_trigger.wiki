@@ -1,0 +1,27 @@
+This tool is designed to listen to Moodle events and then trigger an external action.
+
+# Create a new listener
+## Describe Listener and choose event to monitor.
+1. Go to admin > plugins > Admin tools >  Event Trigger
+2. Press "Add new trigger workflow"
+3. Give the trigger a name/description to help you remember what it does.
+4. Search for an event to monitor and select it.
+
+## Manage workflow steps.
+There are 3 types of steps:
+* Filter - This allows you to ignore the event if it meets a defined filter.
+* Lookup - Most core events only contain a small amount of information, this allows you to obtain extra information from moodle to pass to the trigger/action.
+* Trigger - this is an action such as an external HTTP Post and should typically be the last step in your workflow.
+
+### Add an Http Post trigger
+1. Press "Add workflow step"
+2. Choose "Trigger" -> "Http Post"
+3. Enter a name/description to help you remember what it does.
+4. Enter the url.
+5. Enter the http headers/parameters that should be used.
+
+## Trigger variable Templates 
+When developing the action/ trigger workflow steps, you can include a range of variables contained from the event or from the lookups by using the format {fieldname} for example if you wanted to include user information in the http post parameters you would enter:
+> param1={useremail}&param2={userfirstname}
+
+and the users email and firstname would be passed to the external url with the names "param1" and "param2"
