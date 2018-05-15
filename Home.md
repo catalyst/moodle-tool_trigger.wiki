@@ -27,7 +27,7 @@ There are 3 types of steps:
 4. Enter the url.
 5. Enter the http headers/parameters that should be used.
 
-## Trigger variable Templates 
+## Trigger variable templates 
 When developing the action/ trigger workflow steps, you can include a range of variables contained from the event or from the lookups by using the format {fieldname} for example if you wanted to include user information in the http post parameters you would enter:
 > param1={useremail}&param2={userfirstname}
 
