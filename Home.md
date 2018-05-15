@@ -35,3 +35,13 @@ When developing the action/ trigger workflow steps, you can include a range of v
 > param1={useremail}&param2={userfirstname}
 
 and the users email and firstname would be passed to the external url with the names "param1" and "param2"
+
+## Event Processing.
+This plugin relies on a scheduled task to process events. You must have cron running on your site - Moodle recommends that cron is run every minute - see: https://docs.moodle.org/en/Cron
+
+If using Moodle 3.3 and higher you can trigger tasks manually, as an admin go to _Site administration > Server > 
+Scheduled tasks_ and you will see 2 tasks for the tool_trigger plugin.
+* \tool_trigger\task\cleanup - this is responsible for deleting information about processed events (configurable by the admin - set to 24 hours by default.)
+* \tool_trigger\task\process_workflows - this task is responsible for checking to see if any events are in the queue for processing.
+ 
+
