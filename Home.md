@@ -4,6 +4,9 @@ This tool is designed to listen to Moodle events and then trigger an external ac
 ## Describe Listener and choose event to monitor.
 1. Go to admin > plugins > Admin tools >  Event Trigger
 2. Press "Add new trigger workflow"
+
+[[https://raw.githubusercontent.com/wiki/catalyst/moodle-tool_trigger/images/addnewworkflow.png|alt=Add new workflow]]
+
 3. Give the trigger a name/description to help you remember what it does.
 4. Search for an event to monitor and select it.
 
