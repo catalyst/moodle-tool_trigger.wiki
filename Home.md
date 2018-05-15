@@ -2,7 +2,7 @@ This plugin allows site administrators to trigger external actions such as an ht
 
 # Create a new listener
 ## Describe Listener and choose event to monitor.
-1. Go to admin > plugins > Admin tools >  Event Trigger
+1. As an admin, go to _Site administration > plugins > Admin tools >  Event Trigger_
 
 2. Press "Add new trigger workflow"
 
@@ -10,15 +10,15 @@ This plugin allows site administrators to trigger external actions such as an ht
 
 3. Give the trigger a name/description to help you remember what it does.
 
-4. Search for an event to monitor and select it.
+4. Search for an event to monitor and select it. This is a searchable list, if you enter the text "graded" you will see a list of related events.
 
 [[https://github.com/catalyst/moodle-tool_trigger/wiki/images/searchevent.png|alt=Search event image]]
 
 ## Manage workflow steps.
 There are 3 types of steps:
-* Filter - This allows you to ignore the event if it meets a defined filter.
-* Lookup - Most core events only contain a small amount of information, this allows you to obtain extra information from moodle to pass to the trigger/action.
-* Trigger - this is an action such as an external HTTP Post and should typically be the last step in your workflow.
+* Filter - Ability to check if the event meets certain conditions before processing it.
+* Lookup - Most core events only contain a small amount of information, this allows you to obtain extra information from Moodle to pass to the trigger/action. (for example a users email or the course fullname)
+* Trigger - this is an action such as an external HTTP post or email and should typically be the last step in your workflow.
 
 ### Add an Http Post trigger
 1. Press "Add workflow step"
