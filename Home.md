@@ -23,6 +23,9 @@ There are 3 types of steps:
 ### Add an Http Post trigger
 1. Press "Add workflow step"
 2. Choose "Trigger" -> "Http Post"
+
+[[https://github.com/catalyst/moodle-tool_trigger/wiki/images/addworkflowstep.png|alt=Add workflow step]]
+
 3. Enter a name/description to help you remember what it does.
 4. Enter the url.
 5. Enter the http headers/parameters that should be used.
