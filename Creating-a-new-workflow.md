@@ -5,13 +5,13 @@ Here's how you might create a simple workflow to send an HTTP request in respons
 
 2. Press "Add new trigger workflow"
 
-[[https://raw.githubusercontent.com/wiki/catalyst/moodle-tool_trigger/images/addnewworkflow.png|alt=Add new workflow]]
+> [[https://raw.githubusercontent.com/wiki/catalyst/moodle-tool_trigger/images/addnewworkflow.png|alt=Add new workflow]]
 
 3. Give the trigger a name/description to help you remember what it does.
 
 4. Search for an event to monitor and select it. This is a searchable list, if you enter the text "graded" you will see a list of related events.
 
-[[https://github.com/catalyst/moodle-tool_trigger/wiki/images/searchevent.png|alt=Search event image]]
+> [[https://github.com/catalyst/moodle-tool_trigger/wiki/images/searchevent.png|alt=Search event image]]
 
 # Manage workflow steps.
 There are 3 types of steps:
@@ -23,7 +23,7 @@ There are 3 types of steps:
 1. Press "Add workflow step"
 2. Choose "Trigger" -> "Http Post"
 
-[[https://github.com/catalyst/moodle-tool_trigger/wiki/images/addworkflowstep.png|alt=Add workflow step]]
+> [[https://github.com/catalyst/moodle-tool_trigger/wiki/images/addworkflowstep.png|alt=Add workflow step]]
 
 3. Enter a name/description to help you remember what it does.
 4. Enter the url.
@@ -32,6 +32,7 @@ There are 3 types of steps:
 # Trigger variable templates 
 When developing the action/ trigger workflow steps, you can include a range of variables contained from the event or from the lookups by using the format {fieldname} for example if you wanted to include user information in the http post parameters you would enter:
 
-> param1={user_email}&param2={user_firstname}
-
+```
+param1={user_email}&param2={user_firstname}
+```
 ...and the users email and firstname would be passed to the external url with the names "param1" and "param2"
