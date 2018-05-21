@@ -1,7 +1,36 @@
-This plugin allows site administrators to trigger external actions such as an http request or email when certain events happen in Moodle. Filters can be added to check if the event meets certain conditions and actions(email/http post) can include information contained within the Moodle event. Lookups can also be added to the workflow to allow information not contained within the Moodle event to be exposed to the external action.
+This plugin provides a flexible system for Moodle administrators to set up external actions (such as an HTTP request or an email), in response to specified [Moodle events](https://docs.moodle.org/dev/Event_2).
 
-# Create a new listener
-## Describe Listener and choose event to monitor.
+# Workflows
+
+To schedule an external action in response to Moodle event, you create a **workflow**. Each workflow is set to run in response a specified **trigger event** type (e.g. "Course Created", "User Logged in", etc.). The plugin then uses the Moodle Events API to listen for events of that type. When one occurs, the plugin adds a copy of the workflow and the event to its queue, and runs the workflow on the next cron execution.
+
+Workflows consist of a series of **steps**, which are executed in order. There are three types of steps:
+
+1. **Lookups** are steps which add data to the workflow task. For example, most events contain the userid of the user involved, but not their full data such as name, email, etc. The "user lookup" step reads the "userid" field of the event, looks up the user in the database, and adds the user's data to the workflow, for subsequent steps to make use of.
+
+2. **Filters** are steps that can inspect the workflow's data and halt the further execution of the workflow task if some condition is not met. For example, you may only want to carry out the workflow's actions when a specific user logs in, so you could use a filter step to check for that user's username, and to halt the workflow for any other user.
+
+3. **Actions** are steps that have some external effect, such as sending an email or making an HTTP POST request. These should typically be the last step in a workflow.
+
+## Datafields & message templates
+Steps communicate data to each other through **datafields**, which are a combination of the data from the initial event, and data added by lookup steps. Datafields serve two purposes:
+
+1. They provide a way for a workflow author to specify a particular piece of data to use in a step. For example, in the user lookup step, the workflow author must specify which field to get the user ID from. This might be "userid", "relateduserid", "other_teacherid", etc.
+
+2. An action step's configuration may include `{placeholders}`, to put the values of datafields into an outgoing message. For example, an HTTP POST action may need the target URL to vary like so: `http://example.org/api?username={user_username}`. Or an email action may want to include details like `{user_fullname} logged into {course_shortname}.`.
+
+Datafields come from these sources:
+
+1. The [standard event fields](https://docs.moodle.org/dev/Event_2#Properties)
+
+2. The event's "other" field, if it has one. These elements will have their name prefixed with "other", e.g. "other_courseshortname"
+
+3. Data added by lookup steps. A lookup step will usually allow the workflow author to specify a prefix for the added data fields. For example, the user lookup step defaults to the prefix "user_", and will add fields such as "user_firstname", "user_lastname", "user_email", etc.
+
+(Because the events are serialized into a table and then restored at the next cron run, the workflow does not have access to non-serialized event data, such as [record snapshots](https://docs.moodle.org/dev/Event_2#Record_caching). However, this data can usually be added by a lookup step.)
+
+# Create a new Workflow
+## Describe Workflow and choose event to monitor.
 1. As an admin, go to _Site administration > plugins > Admin tools >  Event Trigger_
 
 2. Press "Add new trigger workflow"
@@ -32,7 +61,7 @@ There are 3 types of steps:
 
 ## Trigger variable templates 
 When developing the action/ trigger workflow steps, you can include a range of variables contained from the event or from the lookups by using the format {fieldname} for example if you wanted to include user information in the http post parameters you would enter:
-> param1={useremail}&param2={userfirstname}
+> param1={user_email}&param2={user_firstname}
 
 and the users email and firstname would be passed to the external url with the names "param1" and "param2"
 
