@@ -5,6 +5,7 @@ This plugin provides a flexible system for Moodle administrators to set up exter
 ## Workflows
 
 To schedule an external action in response to Moodle event, you create a **workflow**. Each workflow is set to run in response a specified **trigger event** type (e.g. "Course Created", "User Logged in", etc.).
+
 The plugin then uses the [Moodle Events API](https://docs.moodle.org/dev/Event_2) to listen for events of that type.
 When one occurs, the plugin adds a copy of the workflow and the event to its queue, and runs the workflow on the next cron execution.
 
