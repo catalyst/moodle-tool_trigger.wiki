@@ -52,5 +52,6 @@ Scheduled tasks_ and you will see 2 tasks for the tool_trigger plugin.
  
 # Workflow Setup Walkthrough
 
-For detailed instructions on how to setup up a workflow please see the following section: [[Creating a new workflow|Creating-a-new-workflow]]
+For detailed instructions on how to setup up a workflow please see the following section:<br/>
+ [[Creating a new workflow|Creating-a-new-workflow]]
 
