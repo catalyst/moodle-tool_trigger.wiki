@@ -1,5 +1,24 @@
 Here's how you might create a simple workflow to send an HTTP request in response to a user logging in.
 
+# Manage Workflow Page
+
+The following image shows the the Manage Workflow Moodle Administration page.
+
+> [[https://raw.githubusercontent.com/wiki/catalyst/moodle-tool_trigger/images/manage_workflow_page.png|alt=Manage Workflow Page]]
+
+This page allows you to create a new Workflow, by clicking the _Add new trigger workflow button_
+
+This page also shows summary imformation about the currently defined workflow, this summary information is:
+* **Name:** This is the name given to the workflow when it was created.
+* **Description:** This is the summary of what the summary does.
+* **Event:** This is the Moodle event that triggers the workflow.
+* **Active:** This shows the status of the workflow. Workflows can be active or inactive. Inactive workflows are not triggered when the associated Moodle event is fired.
+* **Steps:** This is the number of steps defined for a workflow. All workflows require at least one step.
+* **Last triggered:** This is the date and time the workflow was last processed. This is not the time when the associated Moodle event was triggered.
+* **Manage:** These icons allow you to: copy, delete or edit existing workflows.
+
+# Add / Edit a Workflow page
+
 # Describe Workflow and choose event to monitor.
 1. As an admin, go to _Site administration > plugins > Admin tools >  Event Trigger_
 
