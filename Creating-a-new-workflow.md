@@ -19,7 +19,22 @@ This page also shows summary imformation about the currently defined workflow, t
 
 # Add / Edit a Workflow page
 
-# Describe Workflow and choose event to monitor.
+The following image shows the user interface for adding or editing a workflow.
+
+> [[https://raw.githubusercontent.com/wiki/catalyst/moodle-tool_trigger/images/edit_workflow_page.png|alt=Edit Workflow Page]]
+
+The elements of this page are:
+
+* **Name:** This is the name given to the workflow when it was created.
+* **Description:** This is the summary of what the summary does.
+* **Event to Monitor:** This is the Moodle event that triggers the workflow.
+* **Workflow active:** Workflows can be active or inactive. Inactive workflows are not triggered when the associated Moodle event is fired. The default is active.
+* **Add workflow step:** This button allows you to add the required steps to the workflow. It opens a modal form window.
+* **Save or Cancel buttons:** Save or cancel the changes to the workflow.
+
+# Create a new workflow
+
+## Describe Workflow and choose event to monitor.
 1. As an admin, go to _Site administration > plugins > Admin tools >  Event Trigger_
 
 2. Press "Add new trigger workflow"
@@ -32,13 +47,13 @@ This page also shows summary imformation about the currently defined workflow, t
 
 > [[https://github.com/catalyst/moodle-tool_trigger/wiki/images/searchevent.png|alt=Search event image]]
 
-# Manage workflow steps.
+## Manage workflow steps.
 There are 3 types of steps:
 * Filter - Ability to check if the event meets certain conditions before processing it.
 * Lookup - Most core events only contain a small amount of information, this allows you to obtain extra information from Moodle to pass to the trigger/action. (for example a users email or the course fullname)
 * Trigger - this is an action such as an external HTTP post or email and should typically be the last step in your workflow.
 
-## Add an Http Post trigger
+### Add an Http Post trigger
 1. Press "Add workflow step"
 2. Choose "Trigger" -> "Http Post"
 
