@@ -33,7 +33,8 @@ The elements of this page are:
 * **Save or Cancel buttons:** Save or cancel the changes to the workflow.
 
 # Create a new workflow
-T
+
+The following steps will guide you on how to setup a workflow that posts data to a http endpoint.
 
 ## Describe Workflow and choose event to monitor.
 1. As an admin, go to _Site administration > plugins > Admin tools >  Event Trigger_
