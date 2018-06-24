@@ -1,5 +1,7 @@
 Here's how you might create a simple workflow to send an HTTP request in response to a user logging in.
 
+The intended audience for these instructions is a Moodle Administrator, with knowledge of Moodle's admin Interface and elements.
+
 # Manage Workflow Page
 
 The following image shows the the Manage Workflow Moodle Administration page.
@@ -8,7 +10,7 @@ The following image shows the the Manage Workflow Moodle Administration page.
 
 This page allows you to create a new Workflow, by clicking the _Add new trigger workflow button_
 
-This page also shows summary imformation about the currently defined workflow, this summary information is:
+This page also shows summary information about the currently defined workflow, this summary information is:
 * **Name:** This is the name given to the workflow when it was created.
 * **Description:** This is the summary of what the summary does.
 * **Event:** This is the Moodle event that triggers the workflow.
