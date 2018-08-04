@@ -53,9 +53,9 @@ The following steps will guide you on how to setup a workflow that posts data to
 
 ## Manage workflow steps.
 There are 3 types of steps:
-* Filter - Ability to check if the event meets certain conditions before processing it.
-* Lookup - Most core events only contain a small amount of information, this allows you to obtain extra information from Moodle to pass to the trigger/action. (for example a users email or the course fullname)
-* Trigger - this is an action such as an external HTTP post or email and should typically be the last step in your workflow.
+* **Filter** - Ability to check if the event meets certain conditions before processing it.
+* **Lookup** - Most core events only contain a small amount of information, this allows you to obtain extra information from Moodle to pass to the trigger/action. (for example a users email or the course fullname)
+* **Trigger** - this is an action such as an external HTTP post or email and should typically be the last step in your workflow.
 
 ### Add an Http Post trigger
 1. Press "Add workflow step"
@@ -67,7 +67,7 @@ There are 3 types of steps:
 4. Enter the url.
 5. Enter the http headers/parameters that should be used.
 
-# Trigger variable templates 
+# Datafields 
 When developing the action/ trigger workflow steps, you can include a range of variables contained from the event or from the lookups by using the format {fieldname} for example if you wanted to include user information in the http post parameters you would enter:
 
 ```
