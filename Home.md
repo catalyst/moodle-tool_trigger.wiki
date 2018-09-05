@@ -49,6 +49,34 @@ Datafields come from these sources:
 ***Note:***
 (Because the events are serialized into a table and then restored at the next cron run, the workflow does not have access to non-serialized event data, such as [record snapshots](https://docs.moodle.org/dev/Event_2#Record_caching). However, this data can usually be added by a lookup step.)
 
+# Workflow Import / Export
+The plugin allows for existing workflows to be exported as files. This allows existing workflows to be backed up and/or shared between Moodle installations. To export a worklfow click the `download workflow` icon for the workflow you wish to export from the workflow overview page.
+
+Workflows can also be imported. On the workflow overview page, click the `Import a workflow` button, to import a workflow from a file.
+
+***Note:*** Imported workflows default to being disabled. They will need to be enabled before they will trigger on event actions. This is to allow review of imported workflows.
+
+# Sample Workflows
+Several sample workflows ship with this plugin. These samples can be imported via the plugin workflow functionality. They give examples of how to configure workflows to perfrom various actions.
+
+***Note:*** Some of the sample workflows may need configuration changes to work with your particular Moodle setup.
+
+The next section lists the available sample workflows.
+
+## Current sample workflows
+
+The following sample workflows are available:
+
+* [Course Completed](https://raw.githubusercontent.com/catalyst/moodle-tool_trigger/master/sample_workflows/Course_Completed_20180905_0706.json)
+** This workflow sends an email to a student when they have successfully completed a course. The workflow will also send the completion details to an external system via HTTP Post.
+* [Login Failure Logging](https://raw.githubusercontent.com/catalyst/moodle-tool_trigger/master/sample_workflows/Login_Failure_Logging_20180905_0706.json)
+** This workflow sends details of failed login attempts to an external system via HTTP Post.
+* [User enrolment](https://raw.githubusercontent.com/catalyst/moodle-tool_trigger/master/sample_workflows/User_enrolment_20180905_0706.json)
+** This workflow will send an email to a user when they have been enrolled in a course. The email includes some basic information about the course.
+
+## Submitting a sample workflow
+If you wish to submit a sample workflow please raise a GitHub tracker issue here: https://github.com/catalyst/moodle-tool_trigger/issues
+
 # Learning Mode
 
 The Tool Trigger plugin, attempts to show the fields made available for each Moodle Event in the step form, when a step is added or updated. Unfortunately, there is no programatic way to know the fields each Event makes available.
