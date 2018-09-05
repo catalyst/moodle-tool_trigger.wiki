@@ -68,7 +68,7 @@ The next section lists the available sample workflows.
 The following sample workflows are available:
 
 * [Course Completed](https://raw.githubusercontent.com/catalyst/moodle-tool_trigger/master/sample_workflows/Course_Completed_20180905_0706.json)
---* This workflow sends an email to a student when they have successfully completed a course. The workflow will also send the completion details to an external system via HTTP Post.
+..* This workflow sends an email to a student when they have successfully completed a course. The workflow will also send the completion details to an external system via HTTP Post.
 * [Login Failure Logging](https://raw.githubusercontent.com/catalyst/moodle-tool_trigger/master/sample_workflows/Login_Failure_Logging_20180905_0706.json)
 --* This workflow sends details of failed login attempts to an external system via HTTP Post.
 * [User enrolment](https://raw.githubusercontent.com/catalyst/moodle-tool_trigger/master/sample_workflows/User_enrolment_20180905_0706.json)
